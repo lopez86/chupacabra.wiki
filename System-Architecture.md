@@ -1,0 +1,1 @@
+This page will display the general architecture of the system.
