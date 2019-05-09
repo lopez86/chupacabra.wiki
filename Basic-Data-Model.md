@@ -1,0 +1,1 @@
+This page will go into detail on the data model for a game that is handled by the Chupacabra service.
