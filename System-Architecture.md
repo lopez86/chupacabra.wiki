@@ -8,11 +8,15 @@ Currently, internal communication between custom-built servers (i.e. not includi
 
 ## Client Server Communication
 
+![Client/Server Architecture](https://github.com/lopez86/chupacabra/blob/master/docs/images/GameClientToServer.png)
+
 While GRPC endpoints for the users to interact with the service are provided, GRPC is not necessarily always a good option for client-server communication. It requires the client to have a tech stack involving protobufs and GRPC.
 
 To make it easier for clients to be built without requiring adding to the client-side tech stack, a Flask server is also provided. This server simply converts json blobs from HTTP POST requests into GRPC messages and passes them into the GRPC server. It might be more ideal for a single server to handle both GRPC and Flask endpoints, but this architecture is easier to build.
 
 ## Main Server Architecture
+
+![Main Server Architecture](https://github.com/lopez86/chupacabra/blob/master/docs/images/MainServer.png)
 
 At present, all requests are sent to the main "Chupacabra" server (again, in an enterprise environment, you'll want to flesh this out a bit more with things like load balancing and likely geographic region-based servers for better performance).
 
@@ -26,6 +30,8 @@ The Chupacabra server does not directly hold very much state. A postgres databas
 As implied above, games are run by separate services. The Chupacabra server simply needs to be told what is available and where on deploy. Games are completely left to their own devices on design architecture except for requiring the relevant GRPC endpoints for the server to interact with them.
 
 ## Game Server Architecture
+
+![An Example Game Server Architecture](https://github.com/lopez86/chupacabra/blob/master/docs/images/GameServer.png)
 
 Right now, an implementation of a single game, Tic Tac Toe, is provided. The server does not hold any game state in memory (this would be bad if we're load balancing many servers since a user would have to always be hitting the same server while a game is running). Instead, the server knows how to retrieve game data from a common source and perform actions.
 
